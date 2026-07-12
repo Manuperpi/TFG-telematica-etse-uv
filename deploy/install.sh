@@ -38,7 +38,7 @@ sudo rsync -a --delete \
 sudo "$APP_DIR/.venv/bin/pip" install -q -e "$APP_DIR"
 
 log "4/7  sudoers acotado (validado con visudo)"
-sudo install -m 0440 -o root -g root "$DEPLOY_DIR/agent.sudoers" /etc/sudoers.d/agent
+sudo install -m 0440 -o root -g root "$DEPLOY_DIR/sudoers-agent" /etc/sudoers.d/agent
 sudo visudo -cf /etc/sudoers.d/agent
 
 log "5/7  Contenedor de Kroki (renderizado de diagramas)"
