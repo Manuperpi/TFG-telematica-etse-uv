@@ -37,6 +37,7 @@ resultados_cap6/       Datos de la evaluación (Capítulo 6): pruebas T1–T9 so
   nuvol-igpu-780m/     crudo por llamada (.jsonl) va en datos_crudos.zip.
   nuvol-cpu/
   rtx5060ti/
+  datos_crudos.zip
 ```
 
 ## Configuración
