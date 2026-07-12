@@ -1,0 +1,16 @@
+# Kroki autoalojado para el renderizado local de diagramas (RF7).
+# 'kroki' delega los diagramas Mermaid en el contenedor 'kroki-mermaid'.
+services:
+  kroki:
+    image: yuzutech/kroki
+    depends_on:
+      - kroki-mermaid
+    environment:
+      - KROKI_MERMAID_HOST=kroki-mermaid
+    ports:
+      - "8000:8000"          # el agente llama a http://localhost:8000
+    restart: unless-stopped
+
+  kroki-mermaid:
+    image: yuzutech/kroki-mermaid
+    restart: unless-stopped
