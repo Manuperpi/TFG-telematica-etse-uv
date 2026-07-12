@@ -19,19 +19,24 @@ Código del Trabajo Fin de Grado del Grado en Ingeniería Telemática (ETSE-UV).
 Agente/          Código del agente (runtime)
   agent.py             Ensamblado: orquestador + 3 subagentes (Deep Agents)
   bot.py               Interfaz de Telegram (lista blanca, HITL, candado por chat)
-  botutils.py          Utilidades + red de seguridad de privacidad
+  botutils.py          Utilidades + salvaguarda de privacidad
   AGENTS.md            Reglas del orquestador (prompt de sistema)
   router/              Modelos, perfiles y encaminamiento con fallback
   tools/               18 herramientas (sysadmin, seguridad, pentesting) + MCP
   skills/              Flujos reutilizables (auditoría de seguridad, triaje de IP)
   pyproject.toml       Dependencias del proyecto
   .env.example         Plantilla de configuración (sin secretos)
+deploy/          Instalación y despliegue
+  install.sh           Script idempotente de instalación
+  sudoers-agent        Permisos sudo mínimos del usuario del agente
+  agente.service       Unidad systemd (arranque + reinicio ante fallo)
+  docker-compose.yml   Contenedor de Kroki (renderizado de diagramas)
 resultados_cap6/       Datos de la evaluación (Capítulo 6): pruebas T1–T9 sobre
   README.md            tres configuraciones de hardware, con sus figuras. Los
   figuras/             resúmenes (.md/.csv) y figuras son navegables; el dato
   nuvol-igpu-780m/     crudo por llamada (.jsonl) va en datos_crudos.zip.
-  nuvol-cpu/  rtx5060ti/
-  datos_crudos.zip
+  nuvol-cpu/
+  rtx5060ti/
 ```
 
 ## Configuración
