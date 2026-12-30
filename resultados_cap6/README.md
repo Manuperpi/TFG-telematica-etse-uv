@@ -42,6 +42,11 @@ Ollama corre en Docker (ROCm) sobre el mini-PC. Banco de preguntas `2026-06-21.1
 
 ## Notas
 
+- **Datos censurados**: T3 y parte de T5 leyeron datos reales del servidor. En `datos_crudos.zip` el
+  texto de esas respuestas se ha sustituido por `[CENSURADO: …]`, y en la pregunta `orq-cross` de T2
+  (también en `judge_packet.md`) se han tapado nombres y PID. Las métricas de cada ejecución (modelos,
+  herramientas, llamadas a la nube, tiempos, *tokens* y errores) no se han tocado, así que las cifras
+  se recalculan igual.
 - **T2 y T5** corresponden a la **segunda pasada, del 22 de junio** (banco `2026-06-22.1`),
   que amplió el banco sensible y sustituye a la primera. La calidad del TFG (4,0 en local
   frente a 4,8 en la nube) sale de sus **10 tareas sensibles**.
