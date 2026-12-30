@@ -1,7 +1,8 @@
 # Resultados de la evaluación (Capítulo 6)
 
-Datos de la campaña de evaluación del agente. Es una **única pasada** (resultados
-preliminares, sin repetición estadística); el **hardware sí** se compara en tres
+Datos de la campaña de evaluación del agente. Son resultados
+preliminares, con pocas repeticiones (tres por mensaje en T3, dos por tarea en T5 y
+una en el resto de pruebas del agente); el **hardware sí** se compara en tres
 configuraciones distintas.
 
 ## Configuraciones de hardware
@@ -41,15 +42,19 @@ Ollama corre en Docker (ROCm) sobre el mini-PC. Banco de preguntas `2026-06-21.1
 
 ## Notas
 
-- **T2 y T5** corresponden al **re-run del 22 de junio** (banco `2026-06-22.1`):
-  sus cifras son **idénticas** a las de la primera pasada y a las del TFG, de modo
-  que la confirman.
+- **T2 y T5** corresponden a la **segunda pasada, del 22 de junio** (banco `2026-06-22.1`),
+  que amplió el banco sensible y sustituye a la primera. La calidad del TFG (4,0 en local
+  frente a 4,8 en la nube) sale de sus **10 tareas sensibles**.
+- **T5 · perfil local**: 5 de los 12 turnos terminaron en un error de Ollama sobre la iGPU
+  (*unexpected EOF*). La mediana de los 7 completados es de unos 44 s. Los 42 s de la memoria
+  y de la figura salen de una medición con una ejecución por tarea que no está en los crudos.
+- **T6 · contexto**: el tamaño indicado (16k a 128k) es el de la **ventana**. La entrada
+  ocupa cerca de un tercio (43.904 *tokens* en la ventana de 128k con `gemma4:e4b`).
 - **`functiongemma:270m`** figura en algunos CSV y en los crudos como medida
   histórica, pero está **excluido de las figuras y del TFG** (modelo juguete de
   270M de parámetros, ~7 % de acierto). Banco efectivo: 15 modelos; locales
   viables: 6.
-- **T2 · prompts de CVE**: poco fiables (la salida de referencia llegó vacía), así
-  que las cifras del TFG se reportan sobre los 5 *prompts* fiables (auth,
-  cortafuegos, puertos, intentos SSH y estado del sistema).
-- **T9 · precios**: provisionales (*placeholder*); la figura muestra el **volumen
-  de *tokens*** (real), no el coste en euros definitivo.
+- **T2 · preguntas de CVE**: excluidas del banco final, porque en la primera pasada la salida
+  de referencia llegó vacía.
+- **T9 · precios**: los de los CSV son provisionales. La figura muestra el volumen de
+  *tokens*, que es real, y el coste en euros de la memoria usa los precios que cita allí.

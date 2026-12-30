@@ -31,6 +31,7 @@ deploy/          Instalación y despliegue
   sudoers-agent        Permisos sudo mínimos del usuario del agente
   agente.service       Unidad systemd (arranque + reinicio ante fallo)
   docker-compose.yml   Contenedor de Kroki (renderizado de diagramas)
+pruebas/         Prueba del anclaje de privacidad por herramienta (pytest, modelos simulados)
 resultados_cap6/       Datos de la evaluación (Capítulo 6): pruebas T1–T9 sobre
   README.md            tres configuraciones de hardware, con sus figuras. Los
   figuras/             resúmenes (.md/.csv) y figuras son navegables; el dato
@@ -52,6 +53,9 @@ cp Agente/.env.example Agente/.env
 Las claves necesarias (Telegram, Google AI Studio, OpenRouter, VirusTotal) se
 obtienen de forma gratuita en cada proveedor. El fichero `.env` con los secretos
 reales **no** se incluye en este repositorio.
+
+Las consultas sensibles necesitan el modelo local (Ollama) y `OLLAMA_ENABLED=true`.
+Sin él, el perfil de privacidad se niega a responder en lugar de recurrir a la nube.
 
 ## Probar el agente
 

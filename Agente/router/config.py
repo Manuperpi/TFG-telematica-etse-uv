@@ -136,5 +136,13 @@ PROFILE_NAMES = list(PROFILES)
 
 
 def specs_for_profile(profile: str | None) -> list[str]:
-    """Cadena de modelos (specs) de un perfil. Desconocido/vacío → EQUILIBRIO."""
+    """Cadena de modelos (specs) de un perfil. Desconocido/vacío → EQUILIBRIO.
+
+    EXCEPCIÓN: 'privacidad' devuelve SIEMPRE su propia cadena, aunque esté vacía
+    (OLLAMA_ENABLED desactivado). Una lista vacía es falsa en Python, así que sin
+    este caso el `or` de abajo la cambiaría por la de EQUILIBRIO, es decir, la nube.
+    Con la cadena vacía el router se niega a responder (ver fallback.py).
+    """
+    if profile == PRIVACY_PROFILE:
+        return PROFILES[PRIVACY_PROFILE]
     return PROFILES.get(profile or "") or PROFILES[DEFAULT_PROFILE]

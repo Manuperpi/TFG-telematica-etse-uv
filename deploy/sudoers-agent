@@ -1,0 +1,11 @@
+# Permisos sudo del usuario de servicio 'agent' (se instala en /etc/sudoers.d/agent).
+
+# Lectura (cortafuegos):
+agent ALL=(root) NOPASSWD: /usr/sbin/ufw status verbose, \
+      /usr/sbin/nft list ruleset, /usr/sbin/iptables -L -n -v
+
+# Escritura acotada (siempre con aprobación humana previa).
+# En esta máquina solo 'cron': el resto de la carga corre en contenedores Docker.
+agent ALL=(root) NOPASSWD: /usr/bin/systemctl restart cron
+# sudoers no limita aquí el PID: el filtro de procesos lo aplica tools/actions.py.
+agent ALL=(root) NOPASSWD: /usr/bin/kill

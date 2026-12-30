@@ -1,0 +1,17 @@
+[Unit]
+Description=Agente de administración y seguridad (bot de Telegram)
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+Type=simple
+User=agent
+Group=agent
+WorkingDirectory=/opt/agente
+ExecStart=/opt/agente/.venv/bin/python bot.py
+Restart=on-failure
+RestartSec=5
+# No añadir NoNewPrivileges=true: impediría el sudo acotado de /etc/sudoers.d/agent.
+
+[Install]
+WantedBy=multi-user.target
